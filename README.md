@@ -48,6 +48,40 @@ Suggestions, corrections, and improvements are welcome.
 
 If you've encountered similar problems with Termux, Python, or cryptography, your experience may help someone else.
 
+Verified Workaround: Cryptography on Termux
+
+Environment
+
+- Android
+- Termux
+- Python 3.13
+- Cryptography 48.0.1
+
+The Problem
+
+Importing the Rust-based cryptography bindings was failing in the Termux Python environment.
+
+The Working Command
+
+LD_PRELOAD=$PREFIX/lib/libpython3.13.so python -c "from cryptography.hazmat.bindings._rust import exceptions; print('CRYPTOGRAPHY OK')"
+
+Verified Result
+
+CRYPTOGRAPHY OK
+
+The following import test also succeeded:
+
+LD_PRELOAD=$PREFIX/lib/libpython3.13.so python -c "import cryptography; print(cryptography.__version__)"
+
+Output:
+
+48.0.1
+
+Status: Both import tests successfully completed using the LD_PRELOAD workaround.
+
+Note: This workaround has been verified for the environment described above. It has not yet been established as a permanent system-wide fix or tested across other Android devices and Termux configurations.
+
 ---
 
 Project status: Initial documentation in progress.
+
